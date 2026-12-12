@@ -1,0 +1,8 @@
+{
+  "name": "cahier-interactif-physique-chimie",
+  "version": "1.0.0",
+  "description": "Activités interactives de physique-chimie (TICE) fonctionnant hors ligne",
+  "license": "MIT",
+  "author": "Yéro Ndiaye Diouf",
+  "scripts": { "test": "node tests/logic.test.js" }
+}

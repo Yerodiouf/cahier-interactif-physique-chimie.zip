@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cahier interactif de physique-chimie</title>
+  <meta name="description" content="Activités interactives de physique-chimie (loi d'Ohm, dilution, quiz) qui fonctionnent sans connexion Internet.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <h1>Cahier interactif de physique-chimie</h1>
+    <p>Des activités pour t'entraîner, sans connexion Internet et sans compte.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Activités">
+    <a href="#ohm">Loi d'Ohm</a>
+    <a href="#dilution">Dilution</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#bilan">Mon bilan</a>
+  </nav>
+
+  <main id="contenu">
+
+    <!-- ===== Loi d'Ohm ===== -->
+    <section id="ohm" class="page" aria-labelledby="t-ohm" hidden>
+      <h2 id="t-ohm">Loi d'Ohm : tension, intensité et résistance</h2>
+      <p class="consigne">Pour un conducteur ohmique, la tension U et l'intensité I sont proportionnelles : U = R × I. Explore d'abord, puis relève des mesures pour retrouver une résistance cachée.</p>
+
+      <div class="switch" role="group" aria-label="Mode de l'activité">
+        <button type="button" data-mode="explore" aria-pressed="true">Explorer</button>
+        <button type="button" data-mode="defi" aria-pressed="false">Défi : résistance cachée</button>
+      </div>
+
+      <div class="panel" id="ohm-explore">
+        <div class="controls">
+          <label for="ohm-R">Résistance R <output id="ohm-R-out" for="ohm-R"></output></label>
+          <input type="range" id="ohm-R" min="0" max="8" step="1" value="4">
+          <label for="ohm-U">Tension U <output id="ohm-U-out" for="ohm-U"></output></label>
+          <input type="range" id="ohm-U" min="0" max="12" step="0.5" value="6">
+        </div>
+        <p class="calc" id="ohm-calc" aria-live="polite"></p>
+        <canvas id="ohm-canvas-explore" role="img" aria-label="Graphique de la tension U en fonction de l'intensité I : une droite passant par l'origine, dont la pente est la résistance R."></canvas>
+        <p class="note">Plus R est grande, plus la droite est raide : pour la même tension, l'intensité est plus faible.</p>
+      </div>
+
+      <div class="panel" id="ohm-defi" hidden>
+        <p>Une résistance est cachée. Choisis une tension, puis mesure l'intensité. Fais au moins trois mesures avant de proposer une valeur.</p>
+        <div class="controls">
+          <label for="ohm-dU">Tension U <output id="ohm-dU-out" for="ohm-dU"></output></label>
+          <input type="range" id="ohm-dU" min="1" max="12" step="1" value="6">
+        </div>
+        <p><button type="button" id="ohm-measure" class="primary">Mesurer l'intensité</button></p>
+        <div class="two">
+          <table id="ohm-table">
+            <caption>Tes mesures</caption>
+            <thead><tr><th scope="col">U (V)</th><th scope="col">I (mA)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <canvas id="ohm-canvas-defi" role="img" aria-label="Graphique de la tension U en fonction de l'intensité I avec tes points de mesure."></canvas>
+        </div>
+        <div class="answer">
+          <label for="ohm-guess">Ta valeur de R, en ohms (Ω)</label>
+          <input type="text" id="ohm-guess" inputmode="decimal" autocomplete="off">
+          <button type="button" id="ohm-check" class="primary">Vérifier</button>
+          <button type="button" id="ohm-new">Nouveau défi</button>
+        </div>
+        <p id="ohm-feedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===== Dilution ===== -->
+    <section id="dilution" class="page" aria-labelledby="t-dil" hidden>
+      <h2 id="t-dil">Dilution d'une solution</h2>
+      <p class="consigne">Diluer, c'est ajouter du solvant : la quantité de matière de soluté ne change pas, donc C0 × V0 = C × V. Explore la dilution, puis calcule le volume à prélever.</p>
+
+      <div class="switch" role="group" aria-label="Mode de l'activité">
+        <button type="button" data-mode="explore" aria-pressed="true">Explorer</button>
+        <button type="button" data-mode="defi" aria-pressed="false">Défi : volume à prélever</button>
+      </div>
+
+      <div class="panel" id="dil-explore">
+        <div class="controls">
+          <label for="dil-C0">Concentration de la solution mère C0</label>
+          <select id="dil-C0"></select>
+          <label for="dil-V">Fiole jaugée (volume final V)</label>
+          <select id="dil-V"></select>
+          <label for="dil-V0">Volume prélevé V0 <output id="dil-V0-out" for="dil-V0"></output></label>
+          <input type="range" id="dil-V0" min="1" max="50" step="1" value="10">
+        </div>
+        <p class="calc" id="dil-calc" aria-live="polite"></p>
+        <svg id="dil-svg" viewBox="0 0 420 235" role="img" aria-label="Schéma : un bécher de solution mère, dont on prélève un volume pour le verser dans une fiole jaugée complétée avec de l'eau. La couleur de la solution est d'autant plus pâle que la solution est diluée.">
+          <defs><clipPath id="dil-clip"><rect x="200" y="50" width="160" height="190"/></clipPath></defs>
+          <rect x="30" y="110" width="100" height="105" rx="4" fill="none" stroke="#1b2f6b" stroke-width="2"/>
+          <rect id="dil-mere" x="32" y="116" width="96" height="97" rx="2" fill="#1f5fc4" fill-opacity="0.9"/>
+          <text x="80" y="232" text-anchor="middle" font-size="13" fill="#4a5a7d">solution mère</text>
+          <path d="M140 150 H190" stroke="#c93c3c" stroke-width="2.5"/>
+          <path d="M190 150 l-9 -6 v12 z" fill="#c93c3c"/>
+          <path d="M260 20 V85 C260 105 210 120 210 160 V205 Q210 215 220 215 H340 Q350 215 350 205 V160 C350 120 300 105 300 85 V20" fill="none" stroke="#1b2f6b" stroke-width="2"/>
+          <path id="dil-fille" clip-path="url(#dil-clip)" d="M260 20 V85 C260 105 210 120 210 160 V205 Q210 215 220 215 H340 Q350 215 350 205 V160 C350 120 300 105 300 85 V20 Z" fill="#1f5fc4" fill-opacity="0.3"/>
+          <line x1="252" y1="50" x2="308" y2="50" stroke="#c93c3c" stroke-width="2"/>
+          <text x="314" y="54" font-size="12" fill="#c93c3c">trait de jauge</text>
+          <text x="280" y="232" text-anchor="middle" font-size="13" fill="#4a5a7d">solution fille</text>
+        </svg>
+        <ol class="protocole">
+          <li>Prélever V0 de solution mère avec une pipette jaugée.</li>
+          <li>Verser dans la fiole jaugée de volume V.</li>
+          <li>Ajouter de l'eau distillée jusqu'au trait de jauge, puis homogénéiser.</li>
+        </ol>
+      </div>
+
+      <div class="panel" id="dil-defi" hidden>
+        <p id="dil-enonce" class="enonce"></p>
+        <div class="answer">
+          <label for="dil-guess">Volume à prélever, en mL</label>
+          <input type="text" id="dil-guess" inputmode="decimal" autocomplete="off">
+          <button type="button" id="dil-check" class="primary">Vérifier</button>
+          <button type="button" id="dil-new">Nouvel exercice</button>
+        </div>
+        <p id="dil-feedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===== Quiz ===== -->
+    <section id="quiz" class="page" aria-labelledby="t-quiz" hidden>
+      <h2 id="t-quiz">Quiz de révision</h2>
+      <p class="consigne">Huit questions tirées au hasard. Après chaque réponse, tu vois la correction expliquée.</p>
+      <div class="panel" id="quiz-box"></div>
+    </section>
+
+    <!-- ===== Bilan ===== -->
+    <section id="bilan" class="page" aria-labelledby="t-bilan" hidden>
+      <h2 id="t-bilan">Mon bilan</h2>
+      <p class="consigne">Tes résultats sont enregistrés uniquement sur cet appareil. Tu peux les exporter pour les montrer à ton enseignant.</p>
+      <div class="panel" id="bilan-box"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Projet éducatif libre (licence MIT). Fonctionne hors ligne ; aucune donnée n'est envoyée sur Internet.</p>
+  </footer>
+
+  <script src="js/logic.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/ohm.js"></script>
+  <script src="js/dilution.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
